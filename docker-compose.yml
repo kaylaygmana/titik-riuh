@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: universal-media-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8002}:80"
+    env_file:
+      - .env
+    volumes:
+      # uploaded photos live in ./storage/app/public on the host (persist across rebuilds)
+      - ./storage/app:/var/www/html/storage/app
+    networks:
+      - kref-network
+
+networks:
+  kref-network:
+    external: true
+    name: kref-barber_kref-network
